@@ -8,6 +8,7 @@ import InfoDisplay from '@/components/hud/InfoDisplay';
 import WarningIndicators from '@/components/hud/WarningIndicators';
 import GearIndicator from '@/components/hud/GearIndicator';
 import HUDFrame from '@/components/hud/HUDFrame';
+import { Eye, EyeOff } from 'lucide-react';
 
 const Index = () => {
   // Simulated vehicle data
@@ -21,6 +22,7 @@ const Index = () => {
   const [distance, setDistance] = useState(156.8);
   const [time, setTime] = useState('');
   const [highBeam, setHighBeam] = useState(false);
+  const [driveMode, setDriveMode] = useState(false);
 
   // Update time
   useEffect(() => {
@@ -93,47 +95,65 @@ const Index = () => {
 
   return (
     <div className="w-full h-full min-h-screen bg-transparent">
-      <HUDFrame>
-        <div className="h-full flex flex-col justify-between animate-flicker">
-          {/* Top row - Turn signals & Warnings */}
-          <div className="flex items-start justify-between">
-            <div className="flex-1" />
-            <TurnSignals left={leftSignal} right={rightSignal} />
-            <div className="flex-1 flex justify-end">
-              <WarningIndicators highBeam={highBeam} />
+      {/* Drive Mode Toggle */}
+      <button
+        onClick={() => setDriveMode(!driveMode)}
+        className={`absolute top-4 right-4 z-50 flex items-center gap-2 px-3 py-2 rounded-lg border transition-all duration-300 ${
+          driveMode 
+            ? 'bg-primary/20 border-primary/60 text-primary' 
+            : 'bg-background/30 border-primary/30 text-primary/70 hover:border-primary/50'
+        }`}
+        style={{ filter: driveMode ? 'drop-shadow(0 0 8px hsl(190 100% 50% / 0.6))' : 'none' }}
+      >
+        {driveMode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+        <span className="text-xs font-mono uppercase tracking-wider">
+          {driveMode ? 'Drive' : 'Normal'}
+        </span>
+      </button>
+
+      <div className={`transition-opacity duration-500 ${driveMode ? 'opacity-30' : 'opacity-100'}`}>
+        <HUDFrame>
+          <div className="h-full flex flex-col justify-between animate-flicker">
+            {/* Top row - Turn signals & Warnings */}
+            <div className="flex items-start justify-between">
+              <div className="flex-1" />
+              <TurnSignals left={leftSignal} right={rightSignal} />
+              <div className="flex-1 flex justify-end">
+                <WarningIndicators highBeam={highBeam} />
+              </div>
+            </div>
+
+            {/* Middle row - Main gauges */}
+            <div className="flex-1 flex items-center justify-between gap-2 md:gap-4 py-2 md:py-4">
+              {/* Left side - RPM & Fuel */}
+              <div className="flex flex-col gap-2 md:gap-4 w-[25%] md:w-[20%]">
+                <RPMGauge rpm={rpm} />
+                <FuelGauge level={fuel} isElectric />
+              </div>
+
+              {/* Center - Speedometer */}
+              <div className="flex-1 flex items-center justify-center max-w-[40%] md:max-w-[50%]">
+                <Speedometer speed={speed} />
+              </div>
+
+              {/* Right side - Info & Compass */}
+              <div className="flex flex-col gap-2 md:gap-4 w-[25%] md:w-[20%]">
+                <Compass heading={heading} />
+                <InfoDisplay 
+                  temperature={24} 
+                  time={time} 
+                  distance={distance}
+                />
+              </div>
+            </div>
+
+            {/* Bottom row - Gear indicator */}
+            <div className="flex items-end justify-center pb-2">
+              <GearIndicator gear={gear} />
             </div>
           </div>
-
-          {/* Middle row - Main gauges */}
-          <div className="flex-1 flex items-center justify-between gap-2 md:gap-4 py-2 md:py-4">
-            {/* Left side - RPM & Fuel */}
-            <div className="flex flex-col gap-2 md:gap-4 w-[25%] md:w-[20%]">
-              <RPMGauge rpm={rpm} />
-              <FuelGauge level={fuel} isElectric />
-            </div>
-
-            {/* Center - Speedometer */}
-            <div className="flex-1 flex items-center justify-center max-w-[40%] md:max-w-[50%]">
-              <Speedometer speed={speed} />
-            </div>
-
-            {/* Right side - Info & Compass */}
-            <div className="flex flex-col gap-2 md:gap-4 w-[25%] md:w-[20%]">
-              <Compass heading={heading} />
-              <InfoDisplay 
-                temperature={24} 
-                time={time} 
-                distance={distance}
-              />
-            </div>
-          </div>
-
-          {/* Bottom row - Gear indicator */}
-          <div className="flex items-end justify-center pb-2">
-            <GearIndicator gear={gear} />
-          </div>
-        </div>
-      </HUDFrame>
+        </HUDFrame>
+      </div>
     </div>
   );
 };
