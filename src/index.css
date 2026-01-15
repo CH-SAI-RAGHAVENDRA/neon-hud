@@ -2,95 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Share+Tech+Mono&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* HUD Neon Blue Theme */
+    --background: 220 20% 3%;
+    --foreground: 190 100% 70%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 220 30% 8%;
+    --card-foreground: 190 100% 70%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 220 30% 8%;
+    --popover-foreground: 190 100% 70%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 190 100% 50%;
+    --primary-foreground: 220 20% 3%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 200 100% 40%;
+    --secondary-foreground: 190 100% 70%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 220 20% 15%;
+    --muted-foreground: 190 50% 50%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 180 100% 45%;
+    --accent-foreground: 220 20% 3%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --warning: 45 100% 50%;
+    --warning-foreground: 220 20% 3%;
 
-    --radius: 0.5rem;
+    --success: 140 70% 45%;
+    --success-foreground: 220 20% 3%;
 
-    --sidebar-background: 0 0% 98%;
+    --border: 190 100% 30%;
+    --input: 190 100% 30%;
+    --ring: 190 100% 50%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --radius: 0.25rem;
 
-    --sidebar-primary: 240 5.9% 10%;
+    /* HUD Specific Variables */
+    --hud-glow: 190 100% 50%;
+    --hud-panel-bg: 220 30% 5% / 0.3;
+    --hud-border-opacity: 0.4;
+    --hud-text-opacity: 0.9;
 
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Neon Glow Effects */
+    --glow-sm: 0 0 5px hsl(190 100% 50% / 0.5), 0 0 10px hsl(190 100% 50% / 0.3);
+    --glow-md: 0 0 10px hsl(190 100% 50% / 0.6), 0 0 20px hsl(190 100% 50% / 0.4), 0 0 30px hsl(190 100% 50% / 0.2);
+    --glow-lg: 0 0 15px hsl(190 100% 50% / 0.7), 0 0 30px hsl(190 100% 50% / 0.5), 0 0 45px hsl(190 100% 50% / 0.3), 0 0 60px hsl(190 100% 50% / 0.1);
+    --glow-text: 0 0 10px hsl(190 100% 50% / 0.8), 0 0 20px hsl(190 100% 50% / 0.5), 0 0 30px hsl(190 100% 50% / 0.3);
   }
 }
 
@@ -100,6 +63,183 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* HUD Panel Base */
+  .hud-panel {
+    @apply relative;
+    background: hsl(var(--hud-panel-bg));
+    border: 1px solid hsl(var(--border) / var(--hud-border-opacity));
+    box-shadow: var(--glow-sm);
+    backdrop-filter: blur(2px);
+  }
+
+  .hud-panel-bright {
+    @apply hud-panel;
+    background: hsl(220 30% 8% / 0.5);
+    box-shadow: var(--glow-md);
+  }
+
+  /* Neon Text */
+  .neon-text {
+    color: hsl(var(--foreground) / var(--hud-text-opacity));
+    text-shadow: var(--glow-text);
+  }
+
+  .neon-text-bright {
+    color: hsl(var(--primary));
+    text-shadow: var(--glow-lg);
+  }
+
+  /* HUD Borders */
+  .hud-border {
+    border: 1px solid hsl(var(--border) / var(--hud-border-opacity));
+    box-shadow: var(--glow-sm);
+  }
+
+  .hud-border-bright {
+    border: 2px solid hsl(var(--primary) / 0.6);
+    box-shadow: var(--glow-md);
+  }
+
+  /* Gauge styling */
+  .gauge-ring {
+    stroke: hsl(var(--primary) / 0.3);
+    filter: drop-shadow(0 0 3px hsl(var(--primary) / 0.5));
+  }
+
+  .gauge-fill {
+    stroke: hsl(var(--primary));
+    filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.8));
+  }
+
+  /* Indicator lights */
+  .indicator-active {
+    @apply bg-primary;
+    box-shadow: var(--glow-md);
+  }
+
+  .indicator-warning {
+    background: hsl(var(--warning));
+    box-shadow: 0 0 10px hsl(var(--warning) / 0.6), 0 0 20px hsl(var(--warning) / 0.4);
+  }
+
+  .indicator-danger {
+    background: hsl(var(--destructive));
+    box-shadow: 0 0 10px hsl(var(--destructive) / 0.6), 0 0 20px hsl(var(--destructive) / 0.4);
+  }
+
+  .indicator-success {
+    background: hsl(var(--success));
+    box-shadow: 0 0 10px hsl(var(--success) / 0.6), 0 0 20px hsl(var(--success) / 0.4);
+  }
+
+  /* Corner decorations */
+  .hud-corner::before,
+  .hud-corner::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: hsl(var(--primary) / 0.5);
+    border-style: solid;
+  }
+
+  .hud-corner-tl::before {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  .hud-corner-tr::after {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+  }
+
+  .hud-corner-bl::before {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2px 2px;
+  }
+
+  .hud-corner-br::after {
+    bottom: 0;
+    right: 0;
+    border-width: 0 2px 2px 0;
+  }
+
+  /* Scanline effect */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(190 100% 50% / 0.03) 2px,
+      hsl(190 100% 50% / 0.03) 4px
+    );
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.8));
+    }
+    50% {
+      opacity: 0.7;
+      filter: drop-shadow(0 0 15px hsl(var(--primary) / 1));
+    }
+  }
+
+  @keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0.3; }
+  }
+
+  @keyframes sweep {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: var(--hud-text-opacity); }
+    92% { opacity: var(--hud-text-opacity); }
+    93% { opacity: 0.5; }
+    94% { opacity: var(--hud-text-opacity); }
+    96% { opacity: 0.7; }
+    97% { opacity: var(--hud-text-opacity); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-blink {
+    animation: blink 1s ease-in-out infinite;
+  }
+
+  .animate-sweep {
+    animation: sweep 4s linear infinite;
+  }
+
+  .animate-flicker {
+    animation: flicker 8s linear infinite;
   }
 }
