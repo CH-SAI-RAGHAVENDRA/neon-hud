@@ -98,10 +98,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="w-full h-full min-h-screen bg-transparent relative overflow-hidden">
-
-  {/* Background Video Feed (Drive Mode Only) */}
-  <CameraBackground active={driveMode} />
+    <div className="w-full h-full min-h-screen bg-transparent relative overflow-hidden flex items-center justify-center">
 
 
       {/* Drive Mode Toggle */}
@@ -126,10 +123,14 @@ const Index = () => {
 
       {/* HUD Layer */}
       <div
-        className={`relative z-10 transition-opacity duration-500 ${
-          driveMode ? 'opacity-30' : 'opacity-100'
-        }`}
+        className="relative z-10 w-[95vw]"
       >
+        {/* Background Video Feed (Drive Mode Only) */}
+        <div className="absolute inset-0 flex items-center justify-center -z-10">
+          <CameraBackground active={driveMode} />
+        </div>
+
+        <div className={`transition-opacity duration-500 ${driveMode ? 'opacity-30' : 'opacity-100'}`}>
         <HUDFrame>
           <div className="h-full flex flex-col justify-between animate-flicker">
 
@@ -170,6 +171,7 @@ const Index = () => {
 
           </div>
         </HUDFrame>
+        </div>
       </div>
     </div>
   );

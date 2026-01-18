@@ -7,19 +7,18 @@ interface CameraBackgroundProps {
 const CameraBackground: React.FC<CameraBackgroundProps> = ({ active }) => {
   return (
     <div
-      className={`fixed inset-0 z-0 transition-opacity duration-700 ${
+      className={`absolute inset-0 z-0 transition-opacity duration-700 flex items-center justify-center ${
         active ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
     >
-      <iframe
+      <img
         src="http://localhost:8000/stream/0"
-        className="w-full h-full pointer-events-none"
+        className="w-full h-full pointer-events-none object-cover"
         style={{
           border: 'none',
-          objectFit: 'cover',
-          filter: 'brightness(0.85) contrast(1.1) saturate(1.1)',
+          filter: 'contrast(1.1) saturate(1.1)',
         }}
-        allow="autoplay"
+        alt="Camera Feed"
       />
     </div>
   );
